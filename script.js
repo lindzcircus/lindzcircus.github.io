@@ -1,0 +1,255 @@
+// ============================================================================
+// SITE CONFIGURATION — Update these two values when ready to go live
+// ============================================================================
+const SITE_CONFIG = {
+  // Lindsay's email address. The intake form submits via FormSubmit.co (no backend needed),
+  // with an automatic mailto: fallback if offline.
+  coachEmail: 'lindsaykathryn3@gmail.com',
+
+  // Replace with Lindsay's free Calendly or Cal.com booking link for intro chats / sessions.
+  bookingUrl: 'https://calendly.com/circuslindz-placeholder/intro-call',
+};
+
+const isPlaceholderEmail = (email) =>
+  !email || email.includes('LINDSAY_EMAIL_HERE') || email.endsWith('@example.com');
+
+// Sync booking links from SITE_CONFIG
+['bookingLinkMain', 'bookingLinkConfirm'].forEach((id) => {
+  const link = document.getElementById(id);
+  if (link && SITE_CONFIG.bookingUrl) {
+    link.href = SITE_CONFIG.bookingUrl;
+  }
+});
+
+// Click-to-play Instagram reel embeds (keeps page fast & avoids Instagram simultaneous embed limits)
+document.querySelectorAll('.video-card__embed[data-reel-id]').forEach((container) => {
+  const posterBtn = container.querySelector('.reel-poster');
+  if (!posterBtn) return;
+
+  posterBtn.addEventListener('click', () => {
+    const reelId = container.dataset.reelId;
+    const title = container.dataset.reelTitle || 'Instagram reel by @circuslindz';
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.instagram.com/reel/${reelId}/embed/`;
+    iframe.title = title;
+    iframe.setAttribute('frameborder', '0');
+    iframe.setAttribute('scrolling', 'no');
+    iframe.setAttribute('allowtransparency', 'true');
+    iframe.setAttribute('allowfullscreen', '');
+    container.innerHTML = '';
+    container.appendChild(iframe);
+  });
+});
+
+// Filter reels by category
+const filterButtons = document.querySelectorAll('.filter-btn');
+const videoCards = document.querySelectorAll('.video-card');
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const selected = btn.dataset.filter;
+
+    filterButtons.forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+
+    videoCards.forEach((card) => {
+      const match = selected === 'all' || card.dataset.category === selected;
+      card.classList.toggle('is-hidden', !match);
+    });
+  });
+});
+
+// Copy @mikabodywear discount code
+const copyCodeBtn = document.getElementById('copyCodeBtn');
+const copyCodeHint = document.getElementById('copyCodeHint');
+
+if (copyCodeBtn && copyCodeHint) {
+  copyCodeBtn.addEventListener('click', async () => {
+    const code = copyCodeBtn.dataset.code || 'lindz15';
+    try {
+      await navigator.clipboard.writeText(code);
+      copyCodeHint.textContent = 'Copied!';
+      setTimeout(() => {
+        copyCodeHint.textContent = 'Copy';
+      }, 1800);
+    } catch {
+      copyCodeHint.textContent = code;
+    }
+  });
+}
+
+// Coaching Intake Form (FormSubmit.co zero-backend email delivery + mailto: fallback)
+const intakeForm = document.getElementById('intakeForm');
+const intakeSubmitBtn = document.getElementById('intakeSubmitBtn');
+const intakeError = document.getElementById('intakeError');
+const intakeConfirmation = document.getElementById('intakeConfirmation');
+const confirmBadge = document.getElementById('confirmBadge');
+const confirmHeading = document.getElementById('confirmHeading');
+const confirmMessage = document.getElementById('confirmMessage');
+const confirmSummary = document.getElementById('confirmSummary');
+const mailtoFallbackBtn = document.getElementById('mailtoFallbackBtn');
+const copyIntakeSummaryBtn = document.getElementById('copyIntakeSummaryBtn');
+const resetIntakeBtn = document.getElementById('resetIntakeBtn');
+
+let latestPlainSummary = '';
+
+if (intakeForm && intakeConfirmation) {
+  intakeForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const name = intakeForm.elements.name.value.trim();
+    const email = intakeForm.elements.email.value.trim();
+    const instagram = intakeForm.elements.instagram.value.trim();
+    const level = intakeForm.elements.level.value.trim();
+    const schedule = intakeForm.elements.schedule.value.trim();
+    const injuries = intakeForm.elements.injuries.value.trim();
+    const notes = intakeForm.elements.notes.value.trim();
+
+    const goals = Array.from(intakeForm.querySelectorAll('input[name="goals"]:checked')).map(
+      (el) => el.value
+    );
+    const equipment = Array.from(
+      intakeForm.querySelectorAll('input[name="equipment"]:checked')
+    ).map((el) => el.value);
+    const styleEl = intakeForm.querySelector('input[name="coachingStyle"]:checked');
+    const coachingStyle = styleEl ? styleEl.value : 'Online Coaching';
+
+    if (!name || !email || !level || !schedule) {
+      intakeError.textContent =
+        'Quick check—please fill in your name, email, experience level, and weekly availability so Lindsay knows how to reach you!';
+      intakeError.hidden = false;
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      intakeError.textContent = 'That email looks a little off—mind double-checking it?';
+      intakeError.hidden = false;
+      return;
+    }
+
+    intakeError.hidden = true;
+
+    const normalizedIg = instagram ? (instagram.startsWith('@') ? instagram : `@${instagram}`) : '';
+    const summaryRows = [
+      { label: 'Name', value: name },
+      { label: 'Email', value: email },
+      ...(normalizedIg ? [{ label: 'Instagram', value: normalizedIg }] : []),
+      { label: 'Starting Point', value: level },
+      { label: 'Goals', value: goals.length ? goals.join(', ') : 'Exploring & getting strong!' },
+      { label: 'Schedule', value: schedule },
+      { label: 'Equipment', value: equipment.length ? equipment.join(', ') : 'No gear / flexible' },
+      { label: 'Coaching Style', value: coachingStyle },
+      { label: 'Injuries / Limitations', value: injuries || 'None shared' },
+      ...(notes ? [{ label: 'Notes for Lindsay', value: notes }] : []),
+    ];
+
+    latestPlainSummary =
+      `Hey Lindsay! Here’s my CircusLindz calisthenics check-in:\n` +
+      summaryRows.map((row) => `• ${row.label}: ${row.value}`).join('\n');
+
+    const mailSubject = encodeURIComponent(`CircusLindz Calisthenics Intake — ${name}`);
+    const mailBody = encodeURIComponent(latestPlainSummary);
+    const mailtoHref = `mailto:${SITE_CONFIG.coachEmail}?subject=${mailSubject}&body=${mailBody}`;
+
+    if (mailtoFallbackBtn) {
+      mailtoFallbackBtn.href = mailtoHref;
+    }
+
+    let deliveredViaEmailService = false;
+
+    if (!isPlaceholderEmail(SITE_CONFIG.coachEmail)) {
+      if (intakeSubmitBtn) {
+        intakeSubmitBtn.disabled = true;
+        intakeSubmitBtn.textContent = 'Sending to Lindsay…';
+      }
+
+      try {
+        const res = await fetch(
+          `https://formsubmit.co/ajax/${encodeURIComponent(SITE_CONFIG.coachEmail)}`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify({
+              _subject: `CircusLindz Calisthenics Intake — ${name}`,
+              _replyto: email,
+              _template: 'table',
+              name,
+              email,
+              instagram: normalizedIg || 'Not provided',
+              experience_level: level,
+              goals: goals.length ? goals.join(', ') : 'Exploring & getting strong',
+              schedule,
+              equipment: equipment.length ? equipment.join(', ') : 'No gear / flexible',
+              coaching_style: coachingStyle,
+              injuries_or_limitations: injuries || 'None shared',
+              additional_notes: notes || 'None',
+            }),
+          }
+        );
+        deliveredViaEmailService = res.ok;
+      } catch {
+        deliveredViaEmailService = false;
+      } finally {
+        if (intakeSubmitBtn) {
+          intakeSubmitBtn.disabled = false;
+          intakeSubmitBtn.textContent = 'Send My Starting Point to Lindsay →';
+        }
+      }
+    }
+
+    if (confirmBadge) {
+      confirmBadge.textContent = deliveredViaEmailService
+        ? 'Sent to Lindsay ✨'
+        : 'Check-In Ready ✨';
+    }
+
+    confirmHeading.textContent = `You’re on Lindsay’s radar, ${name}!`;
+    confirmMessage.textContent = deliveredViaEmailService
+      ? `Your starting point has been emailed straight to Lindsay—she’ll follow up at ${email}. Want to grab a quick intro chat right now?`
+      : `Love that you’re jumping in! You can book a quick intro chat below, send this summary via your email app, or copy it into a quick DM to @lindsay.calisthenics.`;
+
+    confirmSummary.innerHTML = '';
+    summaryRows.forEach((row) => {
+      const item = document.createElement('div');
+      item.className = 'confirm-summary__item';
+      const strong = document.createElement('strong');
+      strong.textContent = row.label;
+      const span = document.createElement('span');
+      span.textContent = row.value;
+      item.append(strong, span);
+      confirmSummary.appendChild(item);
+    });
+
+    intakeForm.hidden = true;
+    intakeConfirmation.hidden = false;
+    intakeConfirmation.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  if (copyIntakeSummaryBtn) {
+    copyIntakeSummaryBtn.addEventListener('click', async () => {
+      if (!latestPlainSummary) return;
+      try {
+        await navigator.clipboard.writeText(latestPlainSummary);
+        copyIntakeSummaryBtn.textContent = 'Copied! Ready for DM ✓';
+        setTimeout(() => {
+          copyIntakeSummaryBtn.textContent = 'Copy Summary for IG DM';
+        }, 2400);
+      } catch {
+        copyIntakeSummaryBtn.textContent = 'Select & Copy Above';
+      }
+    });
+  }
+
+  if (resetIntakeBtn) {
+    resetIntakeBtn.addEventListener('click', () => {
+      intakeConfirmation.hidden = true;
+      intakeForm.hidden = false;
+    });
+  }
+}
