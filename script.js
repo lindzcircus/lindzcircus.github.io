@@ -14,9 +14,8 @@ const isPlaceholderEmail = (email) =>
   !email || email.includes('LINDSAY_EMAIL_HERE') || email.endsWith('@example.com');
 
 // Sync booking links from SITE_CONFIG
-['bookingLinkMain', 'bookingLinkConfirm'].forEach((id) => {
-  const link = document.getElementById(id);
-  if (link && SITE_CONFIG.bookingUrl) {
+document.querySelectorAll('#bookingLinkMain, #bookingLinkConfirm, [data-booking-link]').forEach((link) => {
+  if (SITE_CONFIG.bookingUrl) {
     link.href = SITE_CONFIG.bookingUrl;
   }
 });

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script src="gate.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CircusLindz — Beginner Calisthenics for Women &amp; Movers</title>
   <meta
@@ -14,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=paths-split" />
 </head>
 <body>
   <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
@@ -384,64 +385,96 @@
           </p>
         </div>
 
-        <div class="path-grid">
-          <!-- Path: Aerial -->
-          <article class="path-card">
-            <div class="path-card__badge">Path 01 • Aerial</div>
-            <h3>Aerial Arts</h3>
-            <p class="path-card__desc">
-              Lift off the ground and learn to climb, spin, and invert with grace. Aerial training builds
-              grip, shoulder, and core strength while feeling like pure play.
-            </p>
-            <ul class="path-tracks">
-              <li class="path-track">
-                <span class="path-track__label">Pole Dancing</span>
-                <p>Spins, climbs, holds, and flowing transitions—from your first grounded spin to inverts and combos.</p>
-              </li>
-              <li class="path-track">
-                <span class="path-track__label">Aerial Hoop</span>
-                <p>Mounts, seated and standing shapes, beats, and drops on the lyra, building toward graceful sequences.</p>
-              </li>
-              <li class="path-track">
-                <span class="path-track__label">Flying Pole</span>
-                <p>A swinging, hanging pole that adds momentum and flight—climbs, holds, and spins that sail through the air.</p>
-              </li>
-            </ul>
+        <div class="path-split">
+          <!-- Left half: Circus Classes -->
+          <div class="path-side path-side--circus" aria-labelledby="pathCircusHeading">
+            <header class="path-side__head">
+              <span class="path-card__badge">Path 01 • Circus Classes</span>
+              <h3 id="pathCircusHeading">Circus Classes</h3>
+              <p class="path-card__desc">
+                Lift off the ground and learn to climb, spin, and invert with grace. Aerial training builds
+                grip, shoulder, and core strength while feeling like pure play.
+              </p>
+            </header>
+
+            <article class="path-class">
+              <span class="path-class__num">01</span>
+              <h4 class="path-class__title">Lyra / Hoop</h4>
+              <p>Mounts, seated and standing shapes, beats, and drops on the lyra, building toward graceful sequences.</p>
+              <div class="path-class__links">
+                <a href="#intake" class="text-link">Start &amp; Book →</a>
+                <a href="https://calendly.com/circuslindz-placeholder/intro-call" class="text-link" data-booking-link target="_blank" rel="noopener noreferrer">Book an intro call ↗</a>
+              </div>
+            </article>
+
+            <article class="path-class">
+              <span class="path-class__num">02</span>
+              <h4 class="path-class__title">Flying Pole</h4>
+              <p>A swinging, hanging pole that adds momentum and flight—climbs, holds, and spins that sail through the air.</p>
+              <div class="path-class__links">
+                <a href="#intake" class="text-link">Start &amp; Book →</a>
+                <a href="https://calendly.com/circuslindz-placeholder/intro-call" class="text-link" data-booking-link target="_blank" rel="noopener noreferrer">Book an intro call ↗</a>
+              </div>
+            </article>
+
+            <article class="path-class">
+              <span class="path-class__num">03</span>
+              <h4 class="path-class__title">Pole Dancing</h4>
+              <p>Spins, climbs, holds, and flowing transitions—from your first grounded spin to inverts and combos.</p>
+              <div class="path-class__links">
+                <a href="#intake" class="text-link">Start &amp; Book →</a>
+                <a href="https://calendly.com/circuslindz-placeholder/intro-call" class="text-link" data-booking-link target="_blank" rel="noopener noreferrer">Book an intro call ↗</a>
+              </div>
+            </article>
+
             <div class="path-tip">
               <strong>Coach Tip:</strong> Strong grip and engaged shoulders come first—they make every skill in the air feel safer and lighter.
             </div>
-          </article>
+          </div>
 
-          <!-- Path: Calisthenics -->
-          <article class="path-card">
-            <div class="path-card__badge">Path 02 • Calisthenics</div>
-            <h3>Calisthenics</h3>
-            <p class="path-card__desc">
-              Master your own bodyweight anywhere—from your very first push-up to pull-ups, handstands,
-              and beyond. Progress at your pace with clear, structured training.
-            </p>
-            <ul class="path-tracks">
-              <li class="path-track">
-                <span class="path-track__label">Foundations</span>
-                <p>Grip, wrist prep, shoulder-blade control, and hollow-body tension to build a safe, solid base.</p>
-              </li>
-              <li class="path-track">
-                <span class="path-track__label">Sets &amp; Reps</span>
-                <p>Simple, structured programming for push, pull, and core so you always know what to do and when to progress.</p>
-              </li>
-              <li class="path-track">
-                <span class="path-track__label">Conditioning</span>
-                <p>Circuits and endurance work that build stamina, work capacity, and full-body strength.</p>
-              </li>
-              <li class="path-track">
-                <span class="path-track__label">Advanced Tricks</span>
-                <p>Handstands, L-sits, muscle-ups, levers, and more once your basics feel rock solid.</p>
-              </li>
-            </ul>
+          <!-- Right half: Calisthenics -->
+          <div class="path-side path-side--calisthenics" aria-labelledby="pathCalisthenicsHeading">
+            <header class="path-side__head">
+              <span class="path-card__badge">Path 02 • Calisthenics</span>
+              <h3 id="pathCalisthenicsHeading">Calisthenics</h3>
+              <p class="path-card__desc">
+                Master your own bodyweight anywhere—from your very first push-up to pull-ups, handstands,
+                and beyond. Progress at your pace with clear, structured training.
+              </p>
+            </header>
+
+            <article class="path-class">
+              <span class="path-class__num">01</span>
+              <h4 class="path-class__title">Beginner Foundational Calisthenics</h4>
+              <p>Grip, wrist prep, shoulder-blade control, and hollow-body tension to build a safe, solid base.</p>
+              <ul class="path-class__list">
+                <li>Simple, structured push, pull, and core programming so you always know what to do</li>
+                <li>Clear progressions toward your first push-up and pull-up</li>
+              </ul>
+              <div class="path-class__links">
+                <a href="#intake" class="text-link">Start &amp; Book →</a>
+                <a href="https://calendly.com/circuslindz-placeholder/intro-call" class="text-link" data-booking-link target="_blank" rel="noopener noreferrer">Book an intro call ↗</a>
+              </div>
+            </article>
+
+            <article class="path-class">
+              <span class="path-class__num">02</span>
+              <h4 class="path-class__title">Advanced Calisthenics</h4>
+              <p>Handstands, L-sits, muscle-ups, levers, and more once your basics feel rock solid.</p>
+              <ul class="path-class__list">
+                <li>Conditioning circuits that build stamina and work capacity</li>
+                <li>Skill-specific progressions and smarter sets &amp; reps</li>
+              </ul>
+              <div class="path-class__links">
+                <a href="#intake" class="text-link">Start &amp; Book →</a>
+                <a href="https://calendly.com/circuslindz-placeholder/intro-call" class="text-link" data-booking-link target="_blank" rel="noopener noreferrer">Book an intro call ↗</a>
+              </div>
+            </article>
+
             <div class="path-tip">
               <strong>Coach Tip:</strong> Quality over quantity—crisp, controlled reps build strength faster than rushed ones.
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
@@ -790,6 +823,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=paths-split"></script>
 </body>
 </html>
