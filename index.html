@@ -32,7 +32,7 @@
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=mobile-menu" />
+  <link rel="stylesheet" href="styles.css?v=intro-call" />
 </head>
 <body>
   <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
@@ -424,7 +424,7 @@
               <p>Mounts, seated and standing shapes, beats, and drops on the lyra, building toward graceful sequences.</p>
               <div class="path-class__links">
                 <a href="#intake" class="text-link">Start &amp; Book →</a>
-                <a href="https://calendly.com/circuslindz-placeholder/intro-call" class="text-link" data-booking-link target="_blank" rel="noopener noreferrer">Book an intro call ↗</a>
+                <a href="#intakeForm" class="text-link" data-booking-link>Request an intro call →</a>
               </div>
             </article>
 
@@ -434,7 +434,7 @@
               <p>A swinging, hanging pole that adds momentum and flight—climbs, holds, and spins that sail through the air.</p>
               <div class="path-class__links">
                 <a href="#intake" class="text-link">Start &amp; Book →</a>
-                <a href="https://calendly.com/circuslindz-placeholder/intro-call" class="text-link" data-booking-link target="_blank" rel="noopener noreferrer">Book an intro call ↗</a>
+                <a href="#intakeForm" class="text-link" data-booking-link>Request an intro call →</a>
               </div>
             </article>
 
@@ -444,7 +444,7 @@
               <p>Spins, climbs, holds, and flowing transitions—from your first grounded spin to inverts and combos.</p>
               <div class="path-class__links">
                 <a href="#intake" class="text-link">Start &amp; Book →</a>
-                <a href="https://calendly.com/circuslindz-placeholder/intro-call" class="text-link" data-booking-link target="_blank" rel="noopener noreferrer">Book an intro call ↗</a>
+                <a href="#intakeForm" class="text-link" data-booking-link>Request an intro call →</a>
               </div>
             </article>
 
@@ -474,7 +474,7 @@
               </ul>
               <div class="path-class__links">
                 <a href="#intake" class="text-link">Start &amp; Book →</a>
-                <a href="https://calendly.com/circuslindz-placeholder/intro-call" class="text-link" data-booking-link target="_blank" rel="noopener noreferrer">Book an intro call ↗</a>
+                <a href="#intakeForm" class="text-link" data-booking-link>Request an intro call →</a>
               </div>
             </article>
 
@@ -488,7 +488,7 @@
               </ul>
               <div class="path-class__links">
                 <a href="#intake" class="text-link">Start &amp; Book →</a>
-                <a href="https://calendly.com/circuslindz-placeholder/intro-call" class="text-link" data-booking-link target="_blank" rel="noopener noreferrer">Book an intro call ↗</a>
+                <a href="#intakeForm" class="text-link" data-booking-link>Request an intro call →</a>
               </div>
             </article>
 
@@ -561,30 +561,29 @@
           <h2>Tell Lindsay where you’re <em>starting from.</em></h2>
           <p>
             Zero judgment, zero prerequisites. Fill out this quick 2-minute check-in so Lindsay knows
-            your goals, schedule, and vibe—or grab a quick 15-minute intro chat below.
+            your goals, schedule, and vibe—and ask for a free 15-minute intro chat if you’d like one.
           </p>
         </div>
 
         <div class="booking-strip">
           <div class="booking-strip__copy">
-            <span class="booking-strip__pill">Simple Booking • Free 15-Min Intro Chat</span>
+            <span class="booking-strip__pill">Free 15-Min Intro Chat</span>
             <h3>Prefer to talk it through first?</h3>
             <p>
-              Book a quick, no-pressure intro call with Lindsay to chat goals, ask beginner questions,
+              Request a quick, no-pressure intro call with Lindsay to chat goals, ask beginner questions,
               and find the best starting plan for you.
             </p>
           </div>
           <div class="booking-strip__actions">
             <a
               id="bookingLinkMain"
-              href="https://calendly.com/circuslindz-placeholder/intro-call"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#intakeForm"
               class="btn btn--secondary"
+              data-booking-link
             >
-              Book a 15-Min Intro Call ↗
+              Request a 15-Min Intro Call ↓
             </a>
-            <span class="booking-strip__hint">Opens Calendly scheduling</span>
+            <span class="booking-strip__hint" id="bookingHint">Fill out the form below to request one</span>
           </div>
         </div>
 
@@ -780,6 +779,17 @@
               </div>
             </div>
 
+            <!-- Intro call request (ticked automatically by the "Request an intro call" buttons) -->
+            <fieldset class="chip-fieldset">
+              <legend>Want to chat first? <span class="opt">(optional)</span></legend>
+              <div class="chip-group">
+                <label class="choice-chip">
+                  <input type="checkbox" name="introCall" id="intakeIntroCall" value="Yes, please" />
+                  <span>Yes, I’d like a free 15-min intro call</span>
+                </label>
+              </div>
+            </fieldset>
+
             <div class="form-footer">
               <p class="form-error" id="intakeError" role="alert" hidden></p>
               <button type="submit" class="btn btn--primary btn--lg" id="intakeSubmitBtn">
@@ -800,10 +810,9 @@
             <div class="confirm-actions">
               <a
                 id="bookingLinkConfirm"
-                href="https://calendly.com/circuslindz-placeholder/intro-call"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#intakeForm"
                 class="btn btn--primary"
+                hidden
               >
                 Book a 15-Min Intro Call ↗
               </a>
@@ -844,6 +853,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=mobile-menu"></script>
+  <script src="script.js?v=intro-call"></script>
 </body>
 </html>

@@ -6,19 +6,41 @@ const SITE_CONFIG = {
   // with an automatic mailto: fallback if offline.
   coachEmail: 'lindsaykathryn3@gmail.com',
 
-  // Replace with Lindsay's free Calendly or Cal.com booking link for intro chats / sessions.
-  bookingUrl: 'https://calendly.com/circuslindz-placeholder/intro-call',
+  // Lindsay's Calendly or Cal.com link. While this is empty, the intro call buttons lead to
+  // the intake form instead. Paste a link here and they all switch to it automatically.
+  bookingUrl: '',
 };
 
 const isPlaceholderEmail = (email) =>
   !email || email.includes('LINDSAY_EMAIL_HERE') || email.endsWith('@example.com');
 
-// Sync booking links from SITE_CONFIG
-document.querySelectorAll('#bookingLinkMain, #bookingLinkConfirm, [data-booking-link]').forEach((link) => {
+// Intro call buttons: open the booking page if there is one, otherwise lead to the intake form
+const introCallBox = document.getElementById('intakeIntroCall');
+const bookingLinkConfirm = document.getElementById('bookingLinkConfirm');
+
+document.querySelectorAll('[data-booking-link]').forEach((link) => {
   if (SITE_CONFIG.bookingUrl) {
     link.href = SITE_CONFIG.bookingUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = link.id === 'bookingLinkMain' ? 'Book a 15-Min Intro Call ↗' : 'Book an intro call ↗';
+  } else {
+    link.addEventListener('click', () => {
+      // Bring the form back if a previous check-in left the confirmation showing
+      document.getElementById('intakeConfirmation').hidden = true;
+      document.getElementById('intakeForm').hidden = false;
+      introCallBox.checked = true;
+    });
   }
 });
+
+if (SITE_CONFIG.bookingUrl) {
+  document.getElementById('bookingHint').textContent = 'Opens the booking page';
+  bookingLinkConfirm.href = SITE_CONFIG.bookingUrl;
+  bookingLinkConfirm.target = '_blank';
+  bookingLinkConfirm.rel = 'noopener noreferrer';
+  bookingLinkConfirm.hidden = false;
+}
 
 // Phone menu: open/close, and close after picking a link, tapping outside, or Escape
 const navToggle = document.getElementById('navToggle');
@@ -143,6 +165,7 @@ if (intakeForm && intakeConfirmation) {
     ).map((el) => el.value);
     const styleEl = intakeForm.querySelector('input[name="coachingStyle"]:checked');
     const coachingStyle = styleEl ? styleEl.value : 'Online Coaching';
+    const wantsIntroCall = introCallBox.checked;
 
     if (!name || !email || !level || !schedule) {
       intakeError.textContent =
@@ -170,6 +193,7 @@ if (intakeForm && intakeConfirmation) {
       { label: 'Equipment', value: equipment.length ? equipment.join(', ') : 'No gear / flexible' },
       { label: 'Coaching Style', value: coachingStyle },
       { label: 'Injuries / Limitations', value: injuries || 'None shared' },
+      { label: 'Intro Call', value: wantsIntroCall ? 'Yes, please' : 'Not requested' },
       ...(notes ? [{ label: 'Notes for Lindsay', value: notes }] : []),
     ];
 
@@ -215,6 +239,7 @@ if (intakeForm && intakeConfirmation) {
               equipment: equipment.length ? equipment.join(', ') : 'No gear / flexible',
               coaching_style: coachingStyle,
               injuries_or_limitations: injuries || 'None shared',
+              intro_call: wantsIntroCall ? 'Yes, please' : 'Not requested',
               additional_notes: notes || 'None',
             }),
           }
@@ -238,8 +263,8 @@ if (intakeForm && intakeConfirmation) {
 
     confirmHeading.textContent = `You’re on Lindsay’s radar, ${name}!`;
     confirmMessage.textContent = deliveredViaEmailService
-      ? `Your starting point has been emailed straight to Lindsay—she’ll follow up at ${email}. Want to grab a quick intro chat right now?`
-      : `Love that you’re jumping in! You can book a quick intro chat below, send this summary via your email app, or copy it into a quick DM to @lindsay.calisthenics.`;
+      ? `Your starting point has been emailed straight to Lindsay—they’ll follow up at ${email}${wantsIntroCall ? ' to set up your intro call' : ''}.`
+      : `Love that you’re jumping in! Send this summary via your email app, or copy it into a quick DM to @lindsay.calisthenics.`;
 
     confirmSummary.innerHTML = '';
     summaryRows.forEach((row) => {

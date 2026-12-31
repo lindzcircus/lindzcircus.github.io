@@ -87,6 +87,14 @@ img {
   scroll-margin-top: 74px;
 }
 
+#intakeForm {
+  scroll-margin-top: 110px;
+}
+
+.btn[hidden] {
+  display: none;
+}
+
 /* Header */
 .site-header {
   position: sticky;
