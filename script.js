@@ -2,17 +2,17 @@
 // SITE CONFIGURATION — Update these two values when ready to go live
 // ============================================================================
 const SITE_CONFIG = {
-  // Lindsay's email address. The intake form submits via FormSubmit.co (no backend needed),
-  // with an automatic mailto: fallback if offline.
+  // Web3Forms access key: delivers the intake form to Lindsay's inbox. This key is meant to be
+  // public. To change where responses go, create a new key at https://web3forms.com.
+  formAccessKey: 'e48ed797-ec5e-4561-bd47-0c899ec5996c',
+
+  // Used only for the "Send via Email App" backup button.
   coachEmail: 'lindsaykathryn3@gmail.com',
 
   // Lindsay's Calendly or Cal.com link. While this is empty, the intro call buttons lead to
   // the intake form instead. Paste a link here and they all switch to it automatically.
   bookingUrl: '',
 };
-
-const isPlaceholderEmail = (email) =>
-  !email || email.includes('LINDSAY_EMAIL_HERE') || email.endsWith('@example.com');
 
 // Intro call buttons: open the booking page if there is one, otherwise lead to the intake form
 const introCallBox = document.getElementById('intakeIntroCall');
@@ -130,7 +130,7 @@ if (copyCodeBtn && copyCodeHint) {
   });
 }
 
-// Coaching Intake Form (FormSubmit.co zero-backend email delivery + mailto: fallback)
+// Coaching Intake Form (Web3Forms email delivery + mailto: fallback)
 const intakeForm = document.getElementById('intakeForm');
 const intakeSubmitBtn = document.getElementById('intakeSubmitBtn');
 const intakeError = document.getElementById('intakeError');
@@ -211,7 +211,7 @@ if (intakeForm && intakeConfirmation) {
 
     let deliveredViaEmailService = false;
 
-    if (!isPlaceholderEmail(SITE_CONFIG.coachEmail)) {
+    if (SITE_CONFIG.formAccessKey) {
       if (intakeSubmitBtn) {
         intakeSubmitBtn.disabled = true;
         intakeSubmitBtn.textContent = 'Sending to Lindsay…';
@@ -219,7 +219,7 @@ if (intakeForm && intakeConfirmation) {
 
       try {
         const res = await fetch(
-          `https://formsubmit.co/ajax/${encodeURIComponent(SITE_CONFIG.coachEmail)}`,
+          'https://api.web3forms.com/submit',
           {
             method: 'POST',
             headers: {
@@ -227,9 +227,10 @@ if (intakeForm && intakeConfirmation) {
               Accept: 'application/json',
             },
             body: JSON.stringify({
-              _subject: `CircusLindz Calisthenics Intake — ${name}`,
-              _replyto: email,
-              _template: 'table',
+              access_key: SITE_CONFIG.formAccessKey,
+              subject: `CircusLindz Calisthenics Intake — ${name}`,
+              from_name: 'CircusLindz Website',
+              replyto: email,
               name,
               email,
               instagram: normalizedIg || 'Not provided',
@@ -244,11 +245,10 @@ if (intakeForm && intakeConfirmation) {
             }),
           }
         );
-        // FormSubmit replies "200 OK" even when it rejects a message (e.g. the address isn't
-        // activated yet), so check the success flag in the reply too. It can be text or true/false.
+        // Only call it sent when the service confirms it accepted the message
         const reply = await res.json();
         deliveredViaEmailService = res.ok && String(reply.success) === 'true';
-        if (!deliveredViaEmailService) console.warn('FormSubmit:', reply.message);
+        if (!deliveredViaEmailService) console.warn('Web3Forms:', reply.message);
       } catch {
         deliveredViaEmailService = false;
       } finally {
