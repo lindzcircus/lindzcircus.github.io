@@ -20,6 +20,34 @@ document.querySelectorAll('#bookingLinkMain, #bookingLinkConfirm, [data-booking-
   }
 });
 
+// Phone menu: open/close, and close after picking a link, tapping outside, or Escape
+const navToggle = document.getElementById('navToggle');
+const primaryNav = document.getElementById('primaryNav');
+
+if (navToggle && primaryNav) {
+  const setMenu = (open) => {
+    primaryNav.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+  };
+  const isOpen = () => primaryNav.classList.contains('is-open');
+
+  navToggle.addEventListener('click', () => setMenu(!isOpen()));
+  primaryNav.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (isOpen() && !e.target.closest('.site-header')) setMenu(false);
+  });
+  // Taps inside an embedded Instagram video never reach this page, but they do blur it
+  window.addEventListener('blur', () => setMenu(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) {
+      setMenu(false);
+      navToggle.focus();
+    }
+  });
+}
+
 // Click-to-play Instagram reel embeds (keeps page fast & avoids Instagram simultaneous embed limits)
 document.querySelectorAll('.video-card__embed[data-reel-id]').forEach((container) => {
   const posterBtn = container.querySelector('.reel-poster');

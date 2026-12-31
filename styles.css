@@ -82,6 +82,11 @@ img {
   background: radial-gradient(circle, rgba(242, 184, 102, 0.32), transparent 70%);
 }
 
+/* Keep the Coach card clear of the sticky header when jumped to */
+#coach {
+  scroll-margin-top: 74px;
+}
+
 /* Header */
 .site-header {
   position: sticky;
@@ -133,6 +138,64 @@ img {
 
 .nav-links a:hover {
   color: var(--text);
+}
+
+/* Phone menu button (shown on small screens only) */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.nav-toggle__bars,
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.nav-toggle__bars {
+  position: relative;
+}
+
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle__bars::before {
+  transform: translateY(-6px);
+}
+
+.nav-toggle__bars::after {
+  transform: translateY(6px);
+}
+
+.nav-toggle[aria-expanded='true'] .nav-toggle__bars {
+  background: transparent;
+}
+
+.nav-toggle[aria-expanded='true'] .nav-toggle__bars::before {
+  transform: rotate(45deg);
+}
+
+.nav-toggle[aria-expanded='true'] .nav-toggle__bars::after {
+  transform: rotate(-45deg);
 }
 
 /* Buttons */
@@ -1316,8 +1379,45 @@ h2 em {
 }
 
 @media (max-width: 680px) {
+  .nav-inner {
+    gap: 0.75rem;
+  }
+
+  .nav-inner > .btn {
+    margin-left: auto;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
   .nav-links {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 1.25rem 1rem;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    color: var(--text);
+    font-size: 1.05rem;
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 0.85rem 0;
+  }
+
+  .nav-links a + a {
+    border-top: 1px solid var(--border);
   }
 
   .reel-embed--hero {
@@ -1334,5 +1434,16 @@ h2 em {
 
   .path-class {
     padding: 1.05rem 1.1rem;
+  }
+}
+
+/* Very narrow phones: make room for the menu button (Instagram is still in the footer) */
+@media (max-width: 350px) {
+  .nav-inner > .btn {
+    display: none;
+  }
+
+  .nav-toggle {
+    margin-left: auto;
   }
 }
