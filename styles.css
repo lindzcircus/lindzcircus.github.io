@@ -1022,6 +1022,10 @@ h2 em {
   gap: 1.65rem;
 }
 
+.intake-form[hidden] {
+  display: none;
+}
+
 .form-grid {
   display: grid;
   gap: 1.25rem;

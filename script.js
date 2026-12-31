@@ -244,7 +244,11 @@ if (intakeForm && intakeConfirmation) {
             }),
           }
         );
-        deliveredViaEmailService = res.ok;
+        // FormSubmit replies "200 OK" even when it rejects a message (e.g. the address isn't
+        // activated yet), so check the success flag in the reply too. It can be text or true/false.
+        const reply = await res.json();
+        deliveredViaEmailService = res.ok && String(reply.success) === 'true';
+        if (!deliveredViaEmailService) console.warn('FormSubmit:', reply.message);
       } catch {
         deliveredViaEmailService = false;
       } finally {
@@ -258,13 +262,15 @@ if (intakeForm && intakeConfirmation) {
     if (confirmBadge) {
       confirmBadge.textContent = deliveredViaEmailService
         ? 'Sent to Lindsay ✨'
-        : 'Check-In Ready ✨';
+        : 'One More Step';
     }
 
-    confirmHeading.textContent = `You’re on Lindsay’s radar, ${name}!`;
+    confirmHeading.textContent = deliveredViaEmailService
+      ? `You’re on Lindsay’s radar, ${name}!`
+      : `Almost there, ${name}!`;
     confirmMessage.textContent = deliveredViaEmailService
       ? `Your starting point has been emailed straight to Lindsay—they’ll follow up at ${email}${wantsIntroCall ? ' to set up your intro call' : ''}.`
-      : `Love that you’re jumping in! Send this summary via your email app, or copy it into a quick DM to @lindsay.calisthenics.`;
+      : `Your check-in hasn’t been sent yet. Please send this summary with your email app, or copy it into a quick DM to @lindsay.calisthenics.`;
 
     confirmSummary.innerHTML = '';
     summaryRows.forEach((row) => {
